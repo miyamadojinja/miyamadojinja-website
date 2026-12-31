@@ -1,67 +1,34 @@
 <div align="center">
-  <h1>Miyamado Jinja</h1>
-  <img src="https://user-images.githubusercontent.com/7563926/188032576-39503dd9-234c-422f-a5fe-62faaf92df62.jpg" height="300">
+  <h1>海山道神社 公式ウェブサイト</h1>
+  <img src="https://user-images.githubusercontent.com/7563926/188032576-39503dd9-234c-422f-a5fe-62faaf92df62.jpg" alt="海山道神社" height="300">
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/a0b88b09-9974-44d2-a536-38524789c3b6/deploy-status)](https://app.netlify.com/sites/miyamadojinja-2022/deploys)
-
-  <p>Miyamado Jinja is a Shinto Shrine located in Yokkaichi, Mie, Japan.</p>
+[![Netlify の公開状況](https://api.netlify.com/api/v1/badges/a0b88b09-9974-44d2-a536-38524789c3b6/deploy-status)](https://app.netlify.com/sites/miyamadojinja-2022/deploys)
 </div>
 
----
+三重県四日市市にある海山道神社のウェブサイトです。文章や写真は管理画面（Decap CMS）で編集できます。保存した原稿をもとに Hugo がページを作り、Netlify が公開します。
 
-## 海山道神社ウェブサイトの手引き
+[公開サイト](https://miyamadojinja.com/) ｜ [管理画面](https://miyamadojinja.com/admin/) ｜ [公開履歴](https://app.netlify.com/sites/miyamadojinja-2022/deploys)
 
-初めて読むときは[図で見るサイトの仕組み](docs/architecture.md)から、更新後に困ったときは[症状別の確認と復旧手順](docs/maintenance.md)から始めてください。
+## 目的別の手引き
 
-- [文章・写真・厄年表の更新](docs/editor-guide.md)
-- [管理画面の設定とログイン・保存のトラブル](docs/cms-guide.md)
-- [画面とコードの対応表、手元での動作確認](docs/developer-guide.md)
+| やりたいこと | 手引き |
+| --- | --- |
+| サイトの全体像をつかむ | [画面例と図で見るサイトの仕組み](docs/architecture.md) |
+| お知らせや写真を載せる、厄年表を更新する | [文章と写真の編集](docs/editor-guide.md) |
+| ログインや保存ができない原因を調べる | [管理画面の仕組みと設定](docs/cms-guide.md) |
+| ページの見た目や動きを変える | [画面とコードの対応、手元での確認](docs/developer-guide.md) |
+| 更新が反映されない原因を調べる、前の状態に戻す | [障害の切り分けと復旧](docs/maintenance.md) |
 
-## Requirements
+## 手元でサイトを見る
 
-- [Hugo Extended](https://gohugo.io/getting-started/installing/) (`hugo version` should include `extended`)
-- [Node.js](https://nodejs.org/) and [npm](https://www.npmjs.com/) (optional, for the local Decap CMS proxy only)
-
-## Development
-
-To start the Hugo development server:
+[Hugo Extended](https://gohugo.io/getting-started/installing/) を用意し、この README があるフォルダーで次のコマンドを実行します。
 
 ```bash
 ./scripts/dev.sh
 ```
 
-This serves the site at `http://localhost:1313` without starting the CMS proxy.
+[手元のサイト](http://localhost:1313/) を開きます。終了するときは、起動した端末で Ctrl+C を押します。
 
-Alternatively:
+[管理画面も手元で試す](docs/cms-guide.md#手元で管理画面を試す)場合は、別途 [Node.js](https://nodejs.org/) と npm が必要です。
 
-```bash
-./scripts/serve-site.sh
-```
-
-For optional local CMS editing (requires Node.js/npm), run separately:
-
-```bash
-./scripts/serve-admin.sh
-```
-
-You can also open them manually:
-
-```bash
-./scripts/open-site.sh
-./scripts/open-admin.sh
-```
-
-## File Structure
-
-```bash
-scripts/                 # Local dev scripts
-site/                    # Hugo site root
-site/static/admin/       # Decap CMS config and entrypoint
-site/assets/css/main.css  # Plain CSS using BEM
-```
-
-## Content Management
-
-This project uses [Decap CMS](https://decapcms.org/) for managing site content.
-
-The CMS is loaded via CDN in `/admin/index.html`, and configured via `/admin/config.yml`.
+文書やコードのコメントを書くときは、[文章の書き方](AGENTS.md)を参照してください。
