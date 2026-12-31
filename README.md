@@ -9,6 +9,14 @@
 
 ---
 
+## 海山道神社ウェブサイトの手引き
+
+初めて読むときは[図で見るサイトの仕組み](docs/architecture.md)から、更新後に困ったときは[症状別の確認と復旧手順](docs/maintenance.md)から始めてください。
+
+- [文章・写真・厄年表の更新](docs/editor-guide.md)
+- [管理画面の設定とログイン・保存のトラブル](docs/cms-guide.md)
+- [画面とコードの対応表、手元での動作確認](docs/developer-guide.md)
+
 ## Requirements
 
 - [Hugo Extended](https://gohugo.io/getting-started/installing/) (`hugo version` should include `extended`)
