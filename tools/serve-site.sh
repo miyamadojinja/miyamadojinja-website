@@ -8,4 +8,4 @@ project_root="${this_dir}/.."
 set -x
 
 # Start Hugo server from the site directory
-hugo server -s "$project_root/site"
+exec hugo server -s "$project_root/site"

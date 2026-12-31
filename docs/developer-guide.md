@@ -17,13 +17,13 @@ hugo version
 
 ```bash
 git switch -c fix/home-notice origin/main
-./scripts/dev.sh
+./tools/dev.sh
 ```
 
-例の `fix/home-notice` は、作業内容に合うブランチ名に置き換えます。[手元のホーム](http://localhost:1313/) を開きます。`./scripts/open-site.sh` でも開けます。ファイルを保存するたびに Hugo がページを作り直します。止めるには Ctrl+C です。
+例の `fix/home-notice` は、作業内容に合うブランチ名に置き換えます。[手元のホーム](http://localhost:1313/) を開きます。`./tools/open-site.sh` でも開けます。ファイルを保存するたびに Hugo がページを作り直します。止めるには Ctrl+C です。
 
-- [.tool-versions](../.tool-versions) と [本番設定](../netlify.toml) は Hugo Extended 0.165.0 を指定しています。`hugo version` に `extended` があるか確認します。mise で管理している場合、導入済みなら `mise exec -- ./scripts/dev.sh` でも起動できます。
-- [dev.sh](../scripts/dev.sh) は Hugo の有無を確認し、バージョンを表示してから [serve-site.sh](../scripts/serve-site.sh) を呼びます。指定のバージョンと一致するかは、表示を見て確認します。通常の表示に npm は不要です。
+- [.tool-versions](../.tool-versions) と [本番設定](../netlify.toml) は Hugo Extended 0.165.0 を指定しています。`hugo version` に `extended` があるか確認します。mise で管理している場合、導入済みなら `mise exec -- ./tools/dev.sh` でも起動できます。
+- [dev.sh](../tools/dev.sh) は Hugo の有無を確認し、バージョンを表示してから [serve-site.sh](../tools/serve-site.sh) を呼びます。指定のバージョンと一致するかは、表示を見て確認します。通常の表示に npm は不要です。
 - 下書きも確認する場合は一度停止し、`hugo server -s site -D` を実行します。未来日も含めるなら `-F` を追加します。最後は両方の指定を外して確認します。
 
 ## ページの URL から原稿とひな形を探す
